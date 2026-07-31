@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "support": {
     "docs": "https://octoryn.dev/docs",
-    "source": "https://github.com/octopusos/octoryn-php"
+    "source": "https://github.com/octoryn/octoryn-php"
   },
   "require": {
     "php": "^8.2",
