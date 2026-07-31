@@ -2,6 +2,12 @@
 
 Governed model access for PHP 8.2 and later.
 
+Install the tagged public release from Packagist:
+
+```bash
+composer require octoryn/sdk:^0.1
+```
+
 ```php
 $client = new Octoryn\Client(getenv('OCTORYN_API_KEY'));
 $result = $client->generateText([
