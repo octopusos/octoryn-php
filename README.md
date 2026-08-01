@@ -11,7 +11,7 @@ composer require octoryn/sdk:^0.1
 ```php
 $client = new Octoryn\Client(getenv('OCTORYN_API_KEY'));
 $result = $client->generateText([
-    'model' => 'policy/au-enterprise',
+    'model' => 'openai/gpt-4.1-mini',
     'prompt' => 'Explain this routing decision.',
 ]);
 

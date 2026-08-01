@@ -56,6 +56,7 @@ final class ClientTest extends TestCase
             'Bearer test-key',
             $history[0]['request']->getHeaderLine('Authorization'),
         );
+        self::assertSame('/v1/chat/completions', $history[0]['request']->getUri()->getPath());
     }
 
     public function testGenerateObjectValidatesJsonSchema(): void
@@ -219,8 +220,10 @@ final class ClientTest extends TestCase
 
     private static function fixture(string $name): string
     {
+        $monorepoPath = __DIR__ . '/../../sdk-conformance/v1/' . $name;
+        $mirrorPath = __DIR__ . '/../sdk-conformance/v1/' . $name;
         $contents = file_get_contents(
-            __DIR__ . '/../../sdk-conformance/v1/' . $name,
+            file_exists($monorepoPath) ? $monorepoPath : $mirrorPath,
         );
         if ($contents === false) {
             throw new \RuntimeException('Missing conformance fixture: ' . $name);
